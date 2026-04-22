@@ -1,0 +1,22 @@
+1. Tại sao thiếu hibernate.dialect khiến Hibernate không thể khởi động?
+Mỗi hệ quản trị cơ sở dữ liệu (DBMS) như MySQL, PostgreSQL, hay SQL Server
+ đều có những "phương ngữ" SQL riêng (cách phân trang, kiểu dữ liệu, các hàm đặc thù).
+
+Hành động của Hibernate: Hibernate là một framework ORM giúp ta viết code Java thay
+vì SQL thuần. Để chuyển đổi các câu lệnh HQL (Hibernate Query Language) sang mã SQL
+mà cơ sở dữ liệu hiểu được, nó cần biết chính xác loại DB bạn đang dùng.
+
+Hậu quả: Nếu không có dialect, Hibernate không thể "dịch" các yêu cầu từ Java sang SQL,
+dẫn đến lỗi khởi động ngay lập tức.
+
+2. Thuộc tính tự động tạo bảng
+Để Hibernate tự động quét các class trong com.pharmacy.entity và tạo bảng
+(medicines, prescriptions), bạn cần sử dụng thuộc tính: hibernate.hbm2ddl.auto
+
+Các giá trị phổ biến bao gồm:
+
+update: Cập nhật cấu trúc bảng mà không làm mất dữ liệu hiện có (thường dùng trong phát triển).
+
+create: Xóa bảng cũ và tạo lại bảng mới mỗi khi ứng dụng khởi động.
+
+none: Không làm gì cả (thường dùng cho môi trường thực tế/production).
